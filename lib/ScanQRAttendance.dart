@@ -186,12 +186,16 @@
 import 'dart:io';
 
 import 'package:cfc_student_app/Controllers/MarkAttendanceController.dart';
-import 'package:cfc_student_app/HeadingText.dart';
+import 'package:cfc_student_app/Others/HeadingText.dart';
+import 'package:cfc_student_app/Others/MyButton.dart';
 import 'package:cfc_student_app/Others/Commons.dart';
 import 'package:cfc_student_app/assets/MyColors.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
 
 class QRViewExample extends StatefulWidget {
@@ -208,6 +212,7 @@ class _QRViewExampleState extends State<QRViewExample> {
   MarkAttendanceController attendanceController =
       Get.put(MarkAttendanceController());
   late String userId;
+  late String comingFeeDate;
   @override
   void initState() {
     super.initState();
@@ -215,7 +220,8 @@ class _QRViewExampleState extends State<QRViewExample> {
   }
 
   void getSavedData() async {
-    userId = await Commons.getUserId();
+    userId = Commons.member.id;
+    comingFeeDate = Commons.member.comingFeeDate;
   }
 
   // In order to get hot reload to work we need to pause the camera if the platform
@@ -243,9 +249,8 @@ class _QRViewExampleState extends State<QRViewExample> {
                   key: qrKey,
                   onQRViewCreated: _onQRViewCreated,
                 ),
-                Image.asset(
-                  "lib/assets/images/scanmeimage.jpg",
-                  fit: BoxFit.fill,
+                Center(
+                  child: SvgPicture.asset("lib/assets/icons/scanIcon.svg"),
                 ),
                 Positioned(
                     top: 0,
@@ -268,7 +273,7 @@ class _QRViewExampleState extends State<QRViewExample> {
                 Positioned(
                     left: 0,
                     child: SizedBox(
-                      width: 50,
+                      width: 40,
                       height: MediaQuery.of(context).size.height,
                       child: Container(
                         color: Colors.black.withOpacity(0.3),
@@ -278,7 +283,7 @@ class _QRViewExampleState extends State<QRViewExample> {
                     right: 0,
                     height: MediaQuery.of(context).size.height,
                     child: SizedBox(
-                      width: 50,
+                      width: 40,
                       child: Container(
                         color: Colors.black.withOpacity(0.3),
                       ),
@@ -294,7 +299,7 @@ class _QRViewExampleState extends State<QRViewExample> {
                   borderRadius: BorderRadius.circular(2)),
               color: Colors.white,
               child: Center(
-                child: Text("Scan QrCode to Mark Attendance",
+                child: Text("Scan QR-Code to Mark Attendance",
                     textAlign: TextAlign.start,
                     style: TextStyle(
                         color: Colors.black,
@@ -311,11 +316,13 @@ class _QRViewExampleState extends State<QRViewExample> {
 
   void _onQRViewCreated(QRViewController controller) {
     this.controller = controller;
-    controller.scannedDataStream.listen((scanData) {
-      attendanceController.pleaseMarkAttendance(userId, scanData.toString());
-      setState(() {
-        result = scanData;
-      });
+    controller.scannedDataStream.listen((scanData) async {
+      // Fluttertoast.showToast(msg: scanData.code.toString());
+      if (scanData.code != null) {
+        controller.pauseCamera();
+        await attendanceController.pleaseMarkAttendance(
+            userId, scanData.code.toString(), comingFeeDate);
+      }
     });
   }
 }

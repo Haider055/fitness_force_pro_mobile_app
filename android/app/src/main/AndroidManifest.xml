@@ -4,9 +4,10 @@
 <uses-permission android:name="android.permission.CAMERA"/>
 
     <application
-        android:label="cfc_student_app"
+        android:label="Fitness Force PRO"
         android:usesCleartextTraffic="true"
         android:name="${applicationName}"
+        android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"

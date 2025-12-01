@@ -1,12 +1,14 @@
 import 'package:cfc_student_app/Controllers/FeeRecordsController.dart';
-import 'package:cfc_student_app/HeadingText.dart';
-import 'package:cfc_student_app/Headingdescription.dart';
+import 'package:cfc_student_app/Others/Commons.dart';
+import 'package:cfc_student_app/Others/HeadingText.dart';
+import 'package:cfc_student_app/Others/HeadingTextW600.dart';
+import 'package:cfc_student_app/Others/Headingdescription.dart';
 import 'package:cfc_student_app/Models/FeeRecord.dart';
 import 'package:cfc_student_app/assets/MyColors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class MyFeeRecords extends StatefulWidget {
   const MyFeeRecords({super.key});
@@ -29,7 +31,7 @@ class _MyFeeRecordsState extends State<MyFeeRecords> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(MyColors.appbackgroundColor),
+      backgroundColor: const Color(MyColors.whiteColor),
       body: SafeArea(
         child: Stack(
           children: [
@@ -37,27 +39,57 @@ class _MyFeeRecordsState extends State<MyFeeRecords> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                const Padding(
-                  padding: EdgeInsets.all(9.0),
-                  child: HeadingText(
-                      text: "My Paid Fees", size: 22.0, centerAlign: false),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          Get.back();
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 8.0, top: 3.0),
+                          child: SvgPicture.asset(
+                            "lib/assets/icons/backIcon.svg",
+                            height: 28,
+                            width: 28,
+                          ),
+                        ),
+                      ),
+                      HeadingTextW600(
+                          text: "My Paid Fee",
+                          size: 20,
+                          color: MyColors.blackColor,
+                          centerAlign: false),
+                      SizedBox(
+                        width: 16,
+                      )
+                    ],
+                  ),
                 ),
                 isLoading
-                    ? Center(
-                        child: Padding(
-                        padding: const EdgeInsets.all(32.0),
-                        child: CircularProgressIndicator(
-                          color: Colors.white,
-                        ),
-                      ))
+                    ? Expanded(
+                        child: Center(
+                            child: Padding(
+                          padding: const EdgeInsets.all(32.0),
+                          child: CircularProgressIndicator(
+                            color: Color(MyColors.themeColor),
+                          ),
+                        )),
+                      )
                     : items.length > 0
                         ? Expanded(
-                            child: ListView.builder(
-                              itemCount:
-                                  items.length, // Number of items in the list
-                              itemBuilder: (context, index) {
-                                return _buildItem(items.elementAt(index));
-                              },
+                            child: Padding(
+                              padding: const EdgeInsets.only(top: 16.0),
+                              child: ListView.builder(
+                                itemCount:
+                                    items.length, // Number of items in the list
+                                itemBuilder: (context, index) {
+                                  return _buildItem(
+                                      items.elementAt(index), index);
+                                },
+                              ),
                             ),
                           )
                         : Center(
@@ -77,64 +109,117 @@ class _MyFeeRecordsState extends State<MyFeeRecords> {
     );
   }
 
-  Widget _buildItem(FeeRecord fee) {
+  Widget _buildItem(FeeRecord fee, int index) {
     return Padding(
-      padding: const EdgeInsets.only(left: 17.0, right: 17.0, top: 5.0),
-      child: Card(
-        color: const Color(MyColors.appbackgroundColor),
-        elevation: 0,
-        shape: const RoundedRectangleBorder(
-          side: BorderSide(color: Color(MyColors.midGrayColor), width: 0.5),
-          borderRadius: BorderRadius.all(Radius.circular(12)),
+      padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+      child: Container(
+        decoration: BoxDecoration(
+          color: index / 2 != 0
+              ? Colors.white
+              : Color(MyColors.gray30).withOpacity(0.3),
+          borderRadius: BorderRadius.circular(12),
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Headingdescription(
-                      text: fee.month!, centerAlign: false, size: 18.0),
-                  const SizedBox(width: 6.0),
-                  Headingdescription(
-                      text: fee.year!, centerAlign: false, size: 15.0),
-                ],
-              ),
-              Row(
-                children: [
-                  const Headingdescription(
-                      text: "Status: Paid", centerAlign: false, size: 15.0),
-                  const SizedBox(width: 5.0),
-                  Align(
-                    alignment: Alignment.topRight,
-                    child: Image.asset(
-                      "lib/assets/images/done_icon.png",
-                      height: 15.0,
-                      width: 15.0,
-                      fit: BoxFit.contain,
+        child: Row(
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 8.0),
+              child: Container(
+                width: 60,
+                height: 70,
+                decoration: BoxDecoration(
+                  color: Colors.purple,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                alignment: Alignment.center,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      fee.month!.substring(0, 3),
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontFamily: "Poppins",
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold),
                     ),
-                  )
-                ],
+                    Text(
+                      fee.year!,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontFamily: "Poppins",
+                        color: Colors.white70,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              Headingdescription(
-                  text: "Amount:  Rs ${fee.amount!}",
-                  centerAlign: false,
-                  size: 15.0),
-              Headingdescription(
-                  text: "Paid at: ${fee.recieveDate!}",
-                  centerAlign: false,
-                  size: 15.0),
-            ],
-          ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Received by: ${fee.recievedBy}",
+                      style: const TextStyle(
+                          fontSize: 14.5,
+                          fontFamily: "Poppins",
+                          color: Colors.black87,
+                          fontWeight: FontWeight.w500),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      "Paid Date: ${fee.recieveDate}",
+                      style: TextStyle(
+                        color: Colors.grey.shade800,
+                        fontSize: 13,
+                        fontFamily: "Poppins",
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Card(
+                          color: Colors.green,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadiusGeometry.circular(6)),
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                                left: 5.0, right: 4.0, top: 2, bottom: 2),
+                            child: SvgPicture.asset(
+                                "lib/assets/icons/paidwithtickicon.svg"),
+                          ),
+                        ),
+                        const Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.only(right: 4.0),
+                          child: Text(
+                            "Rs ${fee.amount}/-",
+                            style: const TextStyle(
+                                color: Colors.purple,
+                                fontFamily: "Poppins",
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            )
+          ],
         ),
       ),
     );
   }
 
   void getFeeRecords() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('id')!;
+    String userId = Commons.member.id;
     items = await controller.pleaseGetRecords(userId);
     if (items != null) {
       setState(() {

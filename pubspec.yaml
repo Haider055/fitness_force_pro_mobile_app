@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
+  flutter_launcher_icons: ^0.13.1
   http: ^1.2.2
   get: ^4.6.6
   shared_preferences: ^2.1.0
@@ -21,7 +22,18 @@ dependencies:
   # whatsapp_unilink: ^2.0.1
   # open_whatsapp: ^0.0.1
   image_picker: ^1.0.7
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
   intl: ^0.18.1
+  photo_viewer: ^0.0.2
+  share_plus: ^7.2.1
+  path_provider: ^2.1.1
+  url_launcher: ^6.1.14
+  flutter_svg: ^2.2.1
+  lottie: ^3.0.0
+
+
+
 
   
 
@@ -29,14 +41,41 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
+  google_fonts: ^6.2.0
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.6
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "lib/assets/icons/ffpicon.png"
 
 flutter:
   uses-material-design: true
+  generate: true
   fonts:
     - family: Poppins
-    - family: Roboto
+      fonts:
+        - asset: lib/assets/fonts/Poppins-Black.ttf
+        - asset: lib/assets/fonts/Poppins-BlackItalic.ttf
+        - asset: lib/assets/fonts/Poppins-Bold.ttf
+        - asset: lib/assets/fonts/Poppins-BoldItalic.ttf
+        - asset: lib/assets/fonts/Poppins-ExtraBold.ttf        
+        - asset: lib/assets/fonts/Poppins-ExtraBoldItalic.ttf        
+        - asset: lib/assets/fonts/Poppins-ExtraLight.ttf
+        - asset: lib/assets/fonts/Poppins-ExtraLightItalic.ttf
+        - asset: lib/assets/fonts/Poppins-Italic.ttf
+        - asset: lib/assets/fonts/Poppins-Light.ttf
+        - asset: lib/assets/fonts/Poppins-LightItalic.ttf
+        - asset: lib/assets/fonts/Poppins-Medium.ttf
+        - asset: lib/assets/fonts/Poppins-MediumItalic.ttf
+        - asset: lib/assets/fonts/Poppins-Regular.ttf
+        - asset: lib/assets/fonts/Poppins-SemiBold.ttf
+        - asset: lib/assets/fonts/Poppins-SemiBoldItalic.ttf
+        - asset: lib/assets/fonts/Poppins-Thin.ttf
+        - asset: lib/assets/fonts/Poppins-ThinItalic.ttf
 
   assets:
     - lib/assets/images/
     - lib/assets/icons/
-
+    - lib/assets/fonts/

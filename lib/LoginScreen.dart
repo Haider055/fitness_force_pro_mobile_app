@@ -1,14 +1,17 @@
 import 'dart:io';
 
-import 'package:cfc_student_app/CommonTextField.dart';
+import 'package:cfc_student_app/Others/CommonTextField.dart';
 import 'package:cfc_student_app/Controllers/LoginController.dart';
-import 'package:cfc_student_app/FullWidthButton.dart';
-import 'package:cfc_student_app/HeadingText.dart';
-import 'package:cfc_student_app/Headingdescription.dart';
+import 'package:cfc_student_app/Others/Commons.dart';
+import 'package:cfc_student_app/Others/FullWidthButton.dart';
+import 'package:cfc_student_app/Others/HeadingText.dart';
+import 'package:cfc_student_app/Others/Headingdescription.dart';
 import 'package:cfc_student_app/HomeScreen.dart';
 import 'package:cfc_student_app/ScanQRAttendance.dart';
 import 'package:cfc_student_app/assets/MyColors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -21,6 +24,7 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final Logincontroller controller = Get.put(Logincontroller());
   bool isLoading = false;
+  bool _isPasswordHidden = true;
 
   @override
   Widget build(BuildContext context) {
@@ -28,82 +32,180 @@ class _LoginScreenState extends State<LoginScreen> {
       onWillPop: () async {
         exit(0);
       },
-      child: Scaffold(
-        backgroundColor: Colors.black,
-        body: SafeArea(
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Image.asset("lib/assets/images/logo.png",
-                    fit: BoxFit.contain, height: 180, width: 180),
-                const Padding(
-                  padding: EdgeInsets.only(left: 24.0, top: 12.0),
-                  child: Align(
-                    alignment: Alignment.topLeft,
-                    child: HeadingText(
-                        text: "Please Login", size: 29.0, centerAlign: false),
+      child: SafeArea(
+        child: Scaffold(
+          backgroundColor: Colors.white,
+          body: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 40),
+                  // App Logo
+                  Center(
+                    child: SvgPicture.asset(
+                      "lib/assets/icons/main_icon_mobile_vi.svg",
+                      fit: BoxFit.contain,
+                      height: 37,
+                      width: MediaQuery.of(context).size.width / 2,
+                    ),
                   ),
-                ),
-                const Padding(
-                  padding: EdgeInsets.only(left: 34.0, top: 4.0),
-                  child: Align(
-                    alignment: Alignment.topLeft,
-                    child: Headingdescription(
-                        size: 14.0,
-                        centerAlign: false,
-                        text: "Ask GYM admin for your id and password."),
+                  const SizedBox(height: 50),
+                  const Text(
+                    "Sign in to your\nAccount",
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold,
+                      fontFamily: "Poppins",
+                      fontSize: 22,
+                      height: 1.3,
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(
-                      top: 40.0, left: 8.0, right: 8.0, bottom: 12.0),
-                  child: CommonTextField(
-                      hint: "ID",
-                      controller: controller.idTextField(),
-                      needprefixIcon: true,
-                      prefixIcon: const Icon(Icons.lock),
-                      needPasswordSuffixIcon: false),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: CommonTextField(
-                      hint: "Password",
-                      controller: controller.passwordTextField(),
-                      needprefixIcon: true,
-                      prefixIcon: const Icon(Icons.person_2_outlined),
-                      needPasswordSuffixIcon: true),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(28.0),
-                  child: FullWidthButton(
-                      text: "Login",
-                      color: MyColors.themeYellowColor,
-                      onPressed: () async {
-                        // Get.to(const HomeScreen());
-                        // Get.to(const ScanQRAttendance());
-                        setState(() {
-                          isLoading = true;
-                        });
-                        await controller.pleaseLoginMember();
-                        setState(() {
-                          isLoading = false;
-                        });
-                      }),
-                ),
-                isLoading
-                    ? SizedBox(
-                        height: 60,
-                        child: Center(
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                          ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    "Please enter your details to sign in to\nyour account.",
+                    style: TextStyle(
+                      color: Colors.grey,
+                      fontSize: 13,
+                      fontFamily: "Poppins",
+                      height: 1.4,
+                    ),
+                  ),
+
+                  const SizedBox(height: 32),
+
+                  // Username
+                  const Text(
+                    "Gym ID",
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 15,
+                      fontFamily: "Poppins",
+                      color: Colors.black,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: controller.subsIdTextField(),
+                    decoration: InputDecoration(
+                      hintText: "Gym ID",
+                      hintStyle: const TextStyle(color: Colors.grey),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 14),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(6),
+                        borderSide: const BorderSide(color: Colors.grey),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    "Member ID",
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 15,
+                      fontFamily: "Poppins",
+                      color: Colors.black,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: controller.idTextField(),
+                    decoration: InputDecoration(
+                      hintText: "Member ID",
+                      hintStyle: const TextStyle(color: Colors.grey),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 14),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(6),
+                        borderSide: const BorderSide(color: Colors.grey),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  // Password
+                  const Text(
+                    "Password",
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 15,
+                      fontFamily: "Poppins",
+                      color: Colors.black,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: controller.passwordTextField(),
+                    obscureText: _isPasswordHidden,
+                    decoration: InputDecoration(
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _isPasswordHidden
+                              ? Icons.visibility_off
+                              : Icons.visibility,
                         ),
-                      )
-                    : const SizedBox(
-                        height: 60,
-                      )
-              ],
+                        onPressed: () {
+                          setState(() {
+                            _isPasswordHidden =
+                                !_isPasswordHidden; // 👈 toggle visibility
+                          });
+                        },
+                      ),
+                      floatingLabelBehavior: FloatingLabelBehavior.never,
+                      hintText: "Password",
+                      hintStyle: const TextStyle(color: Colors.grey),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(6),
+                        borderSide: const BorderSide(color: Colors.grey),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 40),
+
+                  // Login Button
+                  SizedBox(
+                    width: double.infinity,
+                    height: 48,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFB833E1),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                      ),
+                      onPressed: () {
+                        if (controller.subsIdTextField.value.text.isEmpty) {
+                          Fluttertoast.showToast(msg: "Gym ID is empty");
+                          return;
+                        }
+                        if (controller.idTextField.value.text.isEmpty) {
+                          Fluttertoast.showToast(msg: "ID is empty");
+                          return;
+                        }
+                        if (controller.passwordTextField.value.text.isEmpty) {
+                          Fluttertoast.showToast(msg: "Password is empty");
+                          return;
+                        }
+                        Commons.showProgressDialog(context);
+                        controller.pleaseLoginMember(false);
+                      },
+                      child: const Text(
+                        "Login",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                          fontFamily: "Poppins",
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

@@ -10,9 +10,11 @@ import 'package:http/http.dart' as http;
 class FeeRecordsController extends GetxController {
   Future<List<FeeRecord>> pleaseGetRecords(String id) async {
     List<FeeRecord> list = [];
+    String gymId = Commons.member.gymId;
     try {
       final response = await http.get(
-        Uri.parse('${Commons.host}/Apis/getStudentFeeRecords.php?id=' + id),
+        Uri.parse(
+            '${Commons.host}/Test/getStudentFeeRecords.php?id=$id&gymId=$gymId'),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
         },

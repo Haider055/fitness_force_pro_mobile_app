@@ -1,9 +1,13 @@
 import 'dart:async';
 import 'package:cfc_student_app/HomeScreen.dart';
 import 'package:cfc_student_app/LoginScreen.dart';
+import 'package:cfc_student_app/Others/Commons.dart';
+import 'package:cfc_student_app/Others/DbFunctions.dart';
+import 'package:cfc_student_app/assets/MyColors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -13,8 +17,6 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  late SharedPreferences _prefs;
-
   @override
   void initState() {
     super.initState();
@@ -25,18 +27,8 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _loadSavedValue() async {
-    // Get.to(
-    //   const PickAddressScreen(),
-    //   transition: Transition.rightToLeft, // Left-to-right animation
-    //   duration:
-    //       const Duration(milliseconds: 500), // Optional: animation duration
-    // );
-    // return;
-
-    bool isLogin = false;
-    _prefs = await SharedPreferences.getInstance();
-    isLogin = _prefs.getBool("isLoggedIn") ?? false;
-    if (isLogin) {
+    if (Dbfunctions.getAllMembers().isNotEmpty) {
+      Commons.member = Dbfunctions.getAllMembers().first;
       Get.to(
         const HomeScreen(),
         transition: Transition.rightToLeft, // Left-to-right animation
@@ -51,13 +43,6 @@ class _SplashScreenState extends State<SplashScreen> {
             const Duration(milliseconds: 500), // Optional: animation duration
       );
     }
-
-    // Get.to(
-    //   const PostedOrderDetailScreen(),
-    //   transition: Transition.rightToLeft, // Left-to-right animation
-    //   duration:
-    //       const Duration(milliseconds: 500), // Optional: animation duration
-    // );
   }
 
   @override
@@ -70,7 +55,7 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        color: Colors.black,
+        color: Colors.white,
         child: SafeArea(
           child: Center(
             child: Column(
@@ -79,11 +64,13 @@ class _SplashScreenState extends State<SplashScreen> {
                 Padding(
                   padding: const EdgeInsets.all(32),
                   child: SizedBox(
-                      child: Image.asset(
-                    "lib/assets/images/logo.png",
-                    fit: BoxFit.contain,
-                  )),
-                )
+                      height: 150,
+                      width: MediaQuery.of(context).size.width / 1.5,
+                      child: SvgPicture.asset(
+                        "lib/assets/icons/main_icon_mobile_vi.svg",
+                        fit: BoxFit.contain,
+                      )),
+                ),
               ],
             ),
           ),
